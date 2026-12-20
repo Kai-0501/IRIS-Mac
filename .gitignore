@@ -1,0 +1,16 @@
+.local/
+.build/
+.swiftpm/
+.DS_Store
+__pycache__/
+*.pyc
+*.gguf
+*.bin
+*.safetensors
+*.wav
+*.m4a
+.env*
+*.key
+*.log
+*.xcuserstate
+xcuserdata/

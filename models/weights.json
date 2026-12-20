@@ -1,0 +1,7 @@
+{
+  "q4": ["ggml-org/Qwen3.5-4B-GGUF", "main", "Qwen3.5-4B-Q4_K_M.gguf", "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14"],
+  "q8": ["ggml-org/Qwen3.5-4B-GGUF", "main", "Qwen3.5-4B-Q8_0.gguf", "1b19cef95f45262988c3a82319cc0018022ef4a930ee11182425023587cd2ca5"],
+  "bf16": ["ggml-org/Qwen3.5-4B-GGUF", "main", "Qwen3.5-4B-BF16.gguf", "23ac53ca9a982b6e5f400a8d0efc97cf70734192e47ecd4babd8e7e0a53ed579"],
+  "vision": ["ggml-org/Qwen3.5-4B-GGUF", "main", "mmproj-Qwen3.5-4B-Q8_0.gguf", "5a5ba634d46f9888599963bfc52194eadf099e1efdbee46d71957d911cf62654"],
+  "voice": ["ggerganov/whisper.cpp", "c521a4b02f422512d734391fdf08bb08c0862f68", "ggml-small-q5_1.bin", "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb"]
+}
