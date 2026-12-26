@@ -1,5 +1,29 @@
 # IRIS
 
+**Intelligent Reasoning & Interface System** — a local-first macOS assistant for Apple silicon.
+
+[Website](https://iris-for-mac.vercel.app) · [Public repository](https://github.com/Kai-0501/IRIS-Mac)
+
+> **Source status:** This checkout is the historical starter tree. Reconciliation with the verified M13 source is pending. This checkout does not yet build M13, and no new downloadable release is published here.
+
+## Verified baseline — M13 (0.13.0, build 28)
+
+- **M13:** Longer spoken dictation into Chrome, preserving surrounding Unicode text and placing the caret correctly. One matching input receipt. Speech recognition output can vary. **260/260** independent clean Release regression tests passed.
+- **M12:** Spoken text insertion at the caret on an ordinary local Chrome webpage.
+- **M11.3:** Controlled Chrome native input, with exact text and a matching trusted event receipt after macOS permission was granted.
+- **M10:** Live insertion into saved and unsaved TextEdit documents, preserving existing text and formatting; 175 regression tests passed.
+- **Earlier verified features:** Globe/Fn foreground-window snapshot and OCR, local voice interaction, silent response pill and menu-bar integration.
+
+Current validation is scoped to supported text-entry targets. General browser navigation, arbitrary websites, and hands-free wake-word activation are not yet verified.
+
+---
+
+## Historical starter documentation
+
+The original documentation below describes the existing starter checkout, not M13.
+
+### IRIS starter
+
 **Intelligent Reasoning & Interface System**
 
 [Upgrading an existing checkout](docs/START.md#upgrading-an-existing-checkout)
