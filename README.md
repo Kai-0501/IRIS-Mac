@@ -4,7 +4,7 @@
 
 [Website](https://iris-for-mac.vercel.app) · [Public repository](https://github.com/Kai-0501/IRIS-Mac)
 
-> **Source status:** This checkout is the historical starter tree. Reconciliation with the verified M13 source is pending. This checkout does not yet build M13, and no new downloadable release is published here.
+> **Source status:** The verified M13 SwiftPM source is available in [`mac/verified-m13/`](mac/verified-m13/). The historical starter tree remains unchanged. Independent offline tests passed 260/260; no downloadable release is published here.
 
 ## Verified baseline — M13 (0.13.0, build 28)
 
@@ -78,6 +78,7 @@ Start in Guide. Try **show Cards**. Switch to Act, try **click Grid**, inspect t
 
 ## Map for maintainers
 
+- [M13 source sync verification](docs/M13-SOURCE-SYNC.md) specifies the audited source-only allowlist, exclusions, and additive `mac/verified-m13/` subproject layout.
 - [Architecture and wire contracts](docs/ARCHITECTURE.md) define ownership, session epochs, framing and geometry.
 - [Privacy and action policy](SECURITY.md) specifies permissions, confirmations, boundaries and test cases.
 - [Milestones](docs/PLAN.md) map each user story to files and acceptance checks.
