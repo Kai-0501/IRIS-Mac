@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>IRIS M13 synthetic controls</title>
+<h1>IRIS M13 synthetic controls</h1>
+<p>Use a fresh copy for each trial. Synthetic text only.</p>
+<label for="sample">Notebook</label>
+<textarea id="sample" rows="3" cols="60" autocomplete="off" spellcheck="false">左🙂 old e&#x301;右</textarea>
+<p><button id="toggle" type="button">Toggle marker</button> <span id="marker" hidden>Blue marker</span></p>
+<output id="receipt">not-ready</output>
+<script>
+'use strict';
+(() => {
+  const field = document.getElementById('sample');
+  const toggle = document.getElementById('toggle');
+  const marker = document.getElementById('marker');
+  const receipt = document.getElementById('receipt');
+  const left = '左🙂 ', right = ' e\u0301右';
+  const payload = 'a longer message for the blue notebook';
+  const before = left + 'old' + right, after = left + payload + right;
+  const at = left.length, end = at + payload.length;
+  const order = ['keydown', 'beforeinput', 'input', 'keyup'];
+  let step = 0, clicks = 0, errors = 0;
+  function matches(text, start, finish) {
+    return field.value === text && field.selectionStart === start && field.selectionEnd === finish;
+  }
+  function show() {
+    const original = matches(before, at, at + 3);
+    const inserted = matches(after, end, end);
+    const typed = step === 4 && !clicks && inserted && document.activeElement === field;
+    const toggled = !step && clicks === 1 && !marker.hidden && original;
+    const result = errors ? 'invalid' : typed ? 'typed' : toggled ? 'toggled'
+      : !step && !clicks && original && marker.hidden ? 'ready' : 'incomplete';
+    receipt.value = 'm13 ' + result + ' keys=' + step + ' clicks=' + clicks + ' errors=' + errors
+      + ' caret=' + field.selectionStart + '-' + field.selectionEnd + ' marker=' + (marker.hidden ? 'off' : 'on');
+  }
+  for (const name of order) document.addEventListener(name, event => {
+    const correctState = step < 2 ? matches(before, at, at + 3) : matches(after, end, end);
+    if (clicks || !event.isTrusted || event.target !== field || document.activeElement !== field ||
+        !correctState || event.repeat || event.isComposing || name !== order[step] ||
+        event.key === 'Enter' || ((name === 'beforeinput' || name === 'input') &&
+          (event.inputType !== 'insertText' || event.data !== payload))) errors++;
+    step++;
+    show();
+  }, true);
+  document.addEventListener('click', event => {
+    clicks++;
+    if (step || !event.isTrusted || event.target !== toggle || event.button !== 0 ||
+        event.metaKey || event.altKey || event.ctrlKey || event.shiftKey) errors++;
+    else marker.hidden = !marker.hidden;
+    if (clicks > 1) errors++;
+    show();
+  }, true);
+  document.addEventListener('submit', event => { event.preventDefault(); errors++; show(); }, true);
+  for (const name of ['selectionchange', 'focusin', 'focusout']) document.addEventListener(name, show, true);
+  window.addEventListener('load', () => {
+    field.focus();
+    field.setSelectionRange(at, at + 3);
+    show();
+  });
+})();
+</script>
+</html>

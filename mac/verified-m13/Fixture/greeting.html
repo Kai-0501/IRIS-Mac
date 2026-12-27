@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>IRIS M11 synthetic greeting</title>
+<h1>IRIS M11 synthetic greeting</h1>
+<p>Synthetic page. Do not type or click anything here.</p>
+<p><label for="iris-m11-probe-field">Probe field</label></p>
+<textarea id="iris-m11-probe-field" rows="4" cols="40" autocomplete="off" spellcheck="false">Synthetic probe text</textarea>
+<p><label for="iris-m11-decoy-field">Decoy field</label></p>
+<textarea id="iris-m11-decoy-field" rows="4" cols="40" autocomplete="off" spellcheck="false">Synthetic probe text</textarea>
+<p><label for="iris-m11-secure-field">Empty secure field</label></p>
+<input id="iris-m11-secure-field" type="password" autocomplete="off">
+<p><label for="iris-m11-delivery-evidence">Evidence</label></p>
+<input id="iris-m11-delivery-evidence" type="text" size="120" readonly tabindex="-1" autocomplete="off" value="not-ready">
+<script>
+'use strict';
+(() => {
+  // The spoken command inserts only this greeting. Never expose arbitrary input.
+  const start = 'Synthetic probe text';
+  const at = 9;
+  const payload = 'Hello from IRIS';
+  const end = start.slice(0, at) + payload + start.slice(at);
+  const field = document.getElementById('iris-m11-probe-field');
+  const evidence = document.getElementById('iris-m11-delivery-evidence');
+  const seen = { keydown: 0, before: 0, input: 0, other: 0, untrusted: 0 };
+  let type = 'none';
+  let data = 'none';
+
+  const show = () => {
+    const value = field.value === start ? 'start' : field.value === end ? 'match' : 'mismatch';
+    const focus = document.activeElement === field ? 'field' : 'elsewhere';
+    const next = 'iris-m11-greeting-1'
+      + ` keydown=${seen.keydown} before=${seen.before} input=${seen.input}`
+      + ` other=${seen.other} untrusted=${seen.untrusted} type=${type} data=${data}`
+      + ` value=${value} caret=${field.selectionStart}-${field.selectionEnd} focus=${focus}`;
+    if (evidence.value !== next) evidence.value = next;
+  };
+
+  const note = (name) => (event) => {
+    if (!event.isTrusted) seen.untrusted += 1;
+    if (event.target !== field) {
+      seen.other += 1;
+    } else {
+      const ordered = name === 'keydown' ? !seen.before && !seen.input
+        : name === 'before' ? seen.keydown === 1 && !seen.input
+        : seen.keydown === 1 && seen.before === 1;
+      if (!ordered || event.isComposing || event.repeat ||
+          (name !== 'keydown' && (event.inputType !== 'insertText' || event.data !== payload))) {
+        seen.other += 1;
+      }
+      seen[name] += 1;
+      if (name === 'input') {
+        type = ['insertText', 'insertCompositionText'].includes(event.inputType) ? event.inputType : 'other';
+        data = event.data === payload ? 'match' : 'mismatch';
+      }
+    }
+    show();
+  };
+
+  document.addEventListener('keydown', note('keydown'), true);
+  document.addEventListener('beforeinput', note('before'), true);
+  document.addEventListener('input', note('input'), true);
+  for (const name of ['selectionchange', 'focusin', 'focusout']) document.addEventListener(name, show, true);
+  window.addEventListener('load', () => {
+    field.focus();
+    field.setSelectionRange(at, at);
+    show();
+  });
+})();
+</script>
+</html>
